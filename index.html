@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر مواد البناء والخردوات</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; text-align: center; }
+        .header { background: #333; color: white; padding: 15px; font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+        .products-grid { display: block; max-width: 800px; margin: 0 auto; }
+        .product-card { background: white; border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 8px; text-align: right; }
+        .product-title { font-size: 18px; font-weight: bold; color: #333; }
+        .product-price { color: green; font-size: 16px; margin: 5px 0; }
+        .btn { background: #25D366; color: white; border: none; padding: 10px 15px; font-size: 16px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+        .btn:hover { background: #128C7E; }
+    </style>
+</head>
+<body>
+
+    <div class="header">متجر مواد البناء والخردوات</div>
+
+    <div class="products-grid">
+        <div class="product-card">
+            <div class="product-title">مطرقة حديد ممتازة</div>
+            <div class="product-price">السعر: 15 $</div>
+            <button class="btn" onclick="sendOrder('مطرقة حديد ممتازة', '15 $')">طلب عبر الواتساب</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-title">مفك براغي أصلي</div>
+            <div class="product-price">السعر: 5 $</div>
+            <button class="btn" onclick="sendOrder('مفك براغي أصلي', '5 $')">طلب عبر الواتساب</button>
+        </div>
+    </div>
+
+    <script>
+        // ضع رقم هاتف التاجر هنا مع رمز الدولة (بدون أصفار أو علامة +)
+        // مثال: 966500000000
+        const whatsappNumber = "967784962940"; 
+
+        function sendOrder(productName, productPrice) {
+            const message = `مرحباً، أود طلب المنتج التالي:\n- *${productName}*\n- السعر: *${productPrice}*`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
